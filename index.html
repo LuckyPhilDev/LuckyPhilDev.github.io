@@ -74,6 +74,7 @@ h2 { font-size: clamp(2.4rem, 5vw, 4rem); }
 .game.full { grid-column: 1 / -1; min-height: 33rem; }
 .words { grid-area: 1 / 1; z-index: 3; align-self: start; padding: clamp(1.4rem, 2.4vw, 2.25rem); }
 h3 { font-size: clamp(2rem, 3vw, 2.75rem); }
+.wip { display: inline-block; vertical-align: .22em; margin-left: .3em; padding: .3em .6em; border-radius: .5em; background: var(--sun); color: var(--ink); font: 800 1rem/1 "Atkinson Hyperlegible Next", system-ui, sans-serif; letter-spacing: .06em; rotate: -5deg; }
 .words p { max-width: 27em; margin: .7rem 0 1.2rem; }
 .wide .words { max-width: 58%; }
 .mid .words, .full .words { max-width: 27rem; }
@@ -101,7 +102,7 @@ h3 { font-size: clamp(2rem, 3vw, 2.75rem); }
 #raid-leader { --bg: #f28a32; --fg: var(--ink); }
 #raid-leader .shot { --sw: 13.5rem; right: 6%; top: 15.2rem; }
 #raid-leader .hero-art { left: -7%; bottom: 0; width: 66%; }
-#raid-leader .play, #gtfo .play, #pocket-automation .play { background: var(--ink); color: var(--sun); }
+#raid-leader .wip, #gtfo .wip, #pocket-automation .wip, #raid-leader .play, #gtfo .play, #pocket-automation .play { background: var(--ink); color: var(--sun); }
 #raid-leader:hover .play, #gtfo:hover .play, #pocket-automation:hover .play { background: #402353; }
 #raid-leader .play:focus-visible::after, #gtfo .play:focus-visible::after, #pocket-automation .play:focus-visible::after { outline-color: var(--ink); }
 #pull-planner { --bg: #93301d; }
@@ -223,64 +224,64 @@ footer a { padding: .5rem 0; }
 <section class="games" id="games">
   <div class="wrap">
     <h2>Pick something to play</h2>
-    <p class="lede">They all work on a phone or a computer. Most are early prototypes, so expect a few rough edges.</p>
+    <p class="lede">They all work on a phone or a computer. Anything marked WIP is a work in progress, so expect a few rough edges.</p>
     <div class="board">
-
-      <article class="game wide" id="loot-goblin">
-        <div class="words"><h3>Loot Goblin</h3><p>Pack your bag so the right items touch, then let it do the fighting. Seven foes stand between you and the dragon.</p><a class="button play" href="https://luckyphildev.github.io/loot-goblin/" aria-label="Play Loot Goblin">Play</a></div>
-        <img class="hero-art hoard" src="img/hoard.webp" width="1000" height="285" alt="" loading="lazy">
-        <img class="hero-art goblin" src="img/goblin.webp" width="620" height="527" alt="" loading="lazy">
-        <img class="shot" src="img/shot-loot-goblin.webp" width="640" height="1336" alt="A goblin fighting a red dragon above a bag packed with weapons" loading="lazy">
-      </article>
-
-      <article class="game mid" id="cooldown">
-        <div class="words"><h3>Cooldown</h3><p>Tap just as the ring closes to hit harder. You have 60 seconds to beat the boss.</p><a class="button play" href="https://luckyphildev.github.io/Cooldown/" aria-label="Play Cooldown">Play</a></div>
-        <img class="hero-art" src="img/cooldown-0.webp" width="620" height="605" alt="" loading="lazy">
-        <img class="shot" src="img/shot-cooldown.webp" width="640" height="1138" alt="A perfect hit landing on a training dummy" loading="lazy">
-      </article>
-
-      <article class="game full" id="night-shift">
-        <img class="scene" src="img/station.webp" width="2000" height="1000" alt="A lighthouse on a dark headland, its beam sweeping the sea" loading="lazy">
-        <div class="words"><h3>Night Shift</h3><p>You run the radio at Carrow Head, and the lamp is short of oil. Boats call in the dark, and they remember what you tell them. A story played over three evenings.</p><a class="button play" href="https://luckyphildev.github.io/night-shift/" aria-label="Play Night Shift">Play</a></div>
-      </article>
-
-      <article class="game mid" id="raid-leader">
-        <div class="words"><h3>Raid Leader</h3><p>Eight raiders, one demon, 90 seconds. Lose, find out why, change one thing and go again.</p><a class="button play" href="https://luckyphildev.github.io/raid-leader/" aria-label="Play Raid Leader">Play</a></div>
-        <img class="hero-art" src="img/vorgath-idle.webp" width="900" height="770" alt="" loading="lazy">
-        <img class="shot" src="img/shot-raid-leader.webp" width="640" height="1386" alt="Vorgath the demon looming over a raid of eight" loading="lazy">
-      </article>
-
-      <article class="game wide" id="pull-planner">
-        <div class="words"><h3>Pull Planner</h3><p>Plan every fight in the dungeon, then watch your party try it. Collect 100 loot and beat the boss before time runs out.</p><a class="button play" href="https://luckyphildev.github.io/PullPlanner/" aria-label="Play Pull Planner">Play</a></div>
-        <img class="hero-art bram" src="img/hero-bram.webp" width="421" height="621" alt="" loading="lazy">
-        <img class="hero-art moss" src="img/hero-moss.webp" width="483" height="656" alt="" loading="lazy">
-        <img class="hero-art king" src="img/rat-king.webp" width="620" height="655" alt="" loading="lazy">
-        <img class="shot" src="img/shot-pull-planner.webp" width="640" height="1421" alt="A dungeon map full of monsters, with the party's health below" loading="lazy">
-      </article>
-
-      <article class="game trio" id="daily-heist">
-        <div class="words"><h3>Daily Heist</h3><p>A new building to rob every day. Plot a route past the guards, grab the gem and get out unseen.</p><a class="button play" href="https://luckyphildev.github.io/daily-heist/" aria-label="Play Daily Heist">Play</a></div>
-        <img class="hero-art" src="img/thief.webp" width="564" height="645" alt="" loading="lazy">
-        <img class="shot" src="img/shot-daily-heist.webp" width="640" height="1386" alt="A thief's route through a building patrolled by four guards" loading="lazy">
-      </article>
-
-      <article class="game trio" id="gtfo">
-        <div class="words"><h3>GTFO</h3><p>The floor is out to get you. Swipe to a safe tile, keep swiping, and last 60 seconds.</p><a class="button play" href="https://luckyphildev.github.io/GTFO/" aria-label="Play GTFO">Play</a></div>
-        <img class="hero-art" src="img/tile-worried.webp" width="620" height="651" alt="" loading="lazy">
-        <img class="shot" src="img/shot-gtfo.webp" width="614" height="1336" alt="A grid of tiles, most of them about to hurt" loading="lazy">
-      </article>
-
-      <article class="game trio" id="pocket-automation">
-        <div class="words"><h3>Pocket Automation</h3><p>Draw belts, drop in machines and fill every order before the clock runs out.</p><a class="button play" href="https://luckyphildev.github.io/pocket-automation/" aria-label="Play Pocket Automation">Play</a></div>
-        <img class="hero-art" src="img/foreman-bot.webp" width="620" height="577" alt="" loading="lazy">
-        <img class="shot" src="img/shot-pocket-automation.webp" width="640" height="1138" alt="Ore moving along belts through a small factory" loading="lazy">
-      </article>
 
       <article class="game full" id="zombie-shooter">
         <div class="road"></div>
         <div class="words"><h3>Zombie Shooter</h3><p>Hold the road for eight minutes, until the evac arrives. Drag to move, shoot everything, and pick a new perk each time you level up.</p><a class="button play" href="https://luckyphildev.github.io/zombie-shooter/" aria-label="Play Zombie Shooter">Play</a></div>
         <img class="shot" src="img/shot-zombie.webp" width="640" height="1280" alt="Zombies walking down a road towards a lone soldier" loading="lazy">
         <img class="shot second" src="img/shot-zombie-perks.webp" width="640" height="1280" alt="Choosing one of three perks at level 2" loading="lazy">
+      </article>
+
+      <article class="game mid" id="raid-leader">
+        <div class="words"><h3>Raid Leader <span class="wip">WIP</span></h3><p>Eight raiders, one demon, 90 seconds. Lose, find out why, change one thing and go again.</p><a class="button play" href="https://luckyphildev.github.io/raid-leader/" aria-label="Play Raid Leader">Play</a></div>
+        <img class="hero-art" src="img/vorgath-idle.webp" width="900" height="770" alt="" loading="lazy">
+        <img class="shot" src="img/shot-raid-leader.webp" width="640" height="1386" alt="Vorgath the demon looming over a raid of eight" loading="lazy">
+      </article>
+
+      <article class="game wide" id="pull-planner">
+        <div class="words"><h3>Pull Planner <span class="wip">WIP</span></h3><p>Plan every fight in the dungeon, then watch your party try it. Collect 100 loot and beat the boss before time runs out.</p><a class="button play" href="https://luckyphildev.github.io/PullPlanner/" aria-label="Play Pull Planner">Play</a></div>
+        <img class="hero-art bram" src="img/hero-bram.webp" width="421" height="621" alt="" loading="lazy">
+        <img class="hero-art moss" src="img/hero-moss.webp" width="483" height="656" alt="" loading="lazy">
+        <img class="hero-art king" src="img/rat-king.webp" width="620" height="655" alt="" loading="lazy">
+        <img class="shot" src="img/shot-pull-planner.webp" width="640" height="1421" alt="A dungeon map full of monsters, with the party's health below" loading="lazy">
+      </article>
+
+      <article class="game wide" id="loot-goblin">
+        <div class="words"><h3>Loot Goblin <span class="wip">WIP</span></h3><p>Pack your bag so the right items touch, then let it do the fighting. Seven foes stand between you and the dragon.</p><a class="button play" href="https://luckyphildev.github.io/loot-goblin/" aria-label="Play Loot Goblin">Play</a></div>
+        <img class="hero-art hoard" src="img/hoard.webp" width="1000" height="285" alt="" loading="lazy">
+        <img class="hero-art goblin" src="img/goblin.webp" width="620" height="527" alt="" loading="lazy">
+        <img class="shot" src="img/shot-loot-goblin.webp" width="640" height="1336" alt="A goblin fighting a red dragon above a bag packed with weapons" loading="lazy">
+      </article>
+
+      <article class="game mid" id="cooldown">
+        <div class="words"><h3>Cooldown <span class="wip">WIP</span></h3><p>Tap just as the ring closes to hit harder. You have 60 seconds to beat the boss.</p><a class="button play" href="https://luckyphildev.github.io/Cooldown/" aria-label="Play Cooldown">Play</a></div>
+        <img class="hero-art" src="img/cooldown-0.webp" width="620" height="605" alt="" loading="lazy">
+        <img class="shot" src="img/shot-cooldown.webp" width="640" height="1138" alt="A perfect hit landing on a training dummy" loading="lazy">
+      </article>
+
+      <article class="game full" id="night-shift">
+        <img class="scene" src="img/station.webp" width="2000" height="1000" alt="A lighthouse on a dark headland, its beam sweeping the sea" loading="lazy">
+        <div class="words"><h3>Night Shift <span class="wip">WIP</span></h3><p>You run the radio at Carrow Head, and the lamp is short of oil. Boats call in the dark, and they remember what you tell them. A story played over three evenings.</p><a class="button play" href="https://luckyphildev.github.io/night-shift/" aria-label="Play Night Shift">Play</a></div>
+      </article>
+
+      <article class="game trio" id="daily-heist">
+        <div class="words"><h3>Daily Heist <span class="wip">WIP</span></h3><p>A new building to rob every day. Plot a route past the guards, grab the gem and get out unseen.</p><a class="button play" href="https://luckyphildev.github.io/daily-heist/" aria-label="Play Daily Heist">Play</a></div>
+        <img class="hero-art" src="img/thief.webp" width="564" height="645" alt="" loading="lazy">
+        <img class="shot" src="img/shot-daily-heist.webp" width="640" height="1386" alt="A thief's route through a building patrolled by four guards" loading="lazy">
+      </article>
+
+      <article class="game trio" id="gtfo">
+        <div class="words"><h3>GTFO <span class="wip">WIP</span></h3><p>The floor is out to get you. Swipe to a safe tile, keep swiping, and last 60 seconds.</p><a class="button play" href="https://luckyphildev.github.io/GTFO/" aria-label="Play GTFO">Play</a></div>
+        <img class="hero-art" src="img/tile-worried.webp" width="620" height="651" alt="" loading="lazy">
+        <img class="shot" src="img/shot-gtfo.webp" width="614" height="1336" alt="A grid of tiles, most of them about to hurt" loading="lazy">
+      </article>
+
+      <article class="game trio" id="pocket-automation">
+        <div class="words"><h3>Pocket Automation <span class="wip">WIP</span></h3><p>Draw belts, drop in machines and fill every order before the clock runs out.</p><a class="button play" href="https://luckyphildev.github.io/pocket-automation/" aria-label="Play Pocket Automation">Play</a></div>
+        <img class="hero-art" src="img/foreman-bot.webp" width="620" height="577" alt="" loading="lazy">
+        <img class="shot" src="img/shot-pocket-automation.webp" width="640" height="1138" alt="Ore moving along belts through a small factory" loading="lazy">
       </article>
 
     </div>
