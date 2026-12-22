@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lucky Phil makes games</title>
-<meta name="description" content="Nine small games you can play in your browser, plus World of Warcraft addons and a few other projects, all by Lucky Phil.">
+<meta name="description" content="Small games you can play in your browser, plus World of Warcraft addons and a few other projects, all by Lucky Phil.">
 <meta name="theme-color" content="#ffc93c">
 <meta property="og:title" content="Lucky Phil makes games">
-<meta property="og:description" content="Nine small games you can play in your browser. Nothing to install.">
+<meta property="og:description" content="Small games you can play in your browser. Nothing to install.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://luckyphildev.github.io/img/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -26,6 +26,7 @@
   --out: cubic-bezier(.16, 1, .3, 1);
 }
 * { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
 html { scroll-behavior: smooth; background: var(--clover); }
 body { font: 400 1.125rem/1.55 "Atkinson Hyperlegible Next", system-ui, sans-serif; color: var(--ink); background: var(--sun); overflow-x: clip; }
 h1, h2, h3 { font-family: "Bagel Fat One", system-ui, sans-serif; font-weight: 400; line-height: 1; text-wrap: balance; letter-spacing: -.01em; }
@@ -47,7 +48,7 @@ nav a { padding: .6rem .2rem; text-decoration: none; }
 nav a:hover { text-decoration: underline; }
 .intro { text-align: center; padding: clamp(1.25rem, 4vh, 3rem) var(--gutter) 0; }
 h1 { font-size: clamp(3.1rem, 7.6vw, 6rem); }
-.intro p { max-width: 34em; margin: 1.4rem auto 1.5rem; font-size: clamp(1.125rem, 1.6vw, 1.3rem); }
+.intro p { text-wrap: balance; max-width: 34em; margin: 1.4rem auto 1.5rem; font-size: clamp(1.125rem, 1.6vw, 1.3rem); }
 .choices { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .75rem 1.75rem; min-height: 3rem; }
 .choices > a { font-weight: 700; padding: .6rem 0; }
 
@@ -144,6 +145,12 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: .5rem 2rem; align-items: cen
 footer strong { font: 400 1.6rem/1 "Bagel Fat One", system-ui, sans-serif; margin-right: auto; }
 footer a { padding: .5rem 0; }
 
+/* Raid Leader and Cooldown share a row while the other games are hidden. To show a game again, remove "hidden" from its card. */
+@media (min-width: 1081px) {
+  #raid-leader, #cooldown { grid-column: span 6; }
+  #raid-leader .hero-art { left: 0; width: 50%; }
+  #cooldown .hero-art { left: 8%; width: 38%; }
+}
 @media (max-width: 1080px) {
   #zombie-shooter .second { display: none; }
   .game, .game.mid, .game.wide { grid-column: span 6; min-height: 35rem; }
@@ -201,22 +208,17 @@ footer a { padding: .5rem 0; }
   </nav>
   <div class="intro">
     <h1>Lucky Phil makes games</h1>
-    <p>Nine of them run right here in your browser. Nothing to install.</p>
+    <p>Play them right here in your browser. Nothing to install.</p>
     <div class="choices">
       <button class="button" id="luck" type="button" hidden>Try your luck</button>
-      <a href="#games">See every game</a>
+      <a href="#games">See the games</a>
     </div>
   </div>
   <div class="stage" id="stage">
-    <a class="cast back inside" href="https://luckyphildev.github.io/night-shift/" style="--i:0;--x:79;--b:0;--w:21;--mx:66;--mb:24;--mw:40"><img src="img/lighthouse.webp" width="770" height="1080" alt=""><span>Night Shift</span></a>
-    <a class="cast back" href="https://luckyphildev.github.io/raid-leader/" style="--i:1;--x:29;--b:9;--w:36;--mx:12;--mb:28;--mw:76"><img src="img/vorgath-idle.webp" width="900" height="770" alt=""><span>Raid Leader</span></a>
+    <a class="cast back" href="https://luckyphildev.github.io/raid-leader/" style="--i:0;--x:31;--b:9;--w:36;--mx:9;--mb:30;--mw:82"><img src="img/vorgath-idle.webp" width="900" height="770" alt=""><span>Raid Leader</span></a>
+    <a class="cast back" href="https://luckyphildev.github.io/zombie-shooter/" style="--i:1;--x:67;--b:6;--w:30;--mx:44;--mb:25;--mw:56"><img src="img/zombies.svg" width="600" height="380" alt=""><span>Zombie Shooter</span></a>
     <div class="ground"></div>
-    <a class="cast" href="https://luckyphildev.github.io/loot-goblin/" style="--i:2;--x:16;--b:6;--w:18;--mx:1;--mb:16;--mw:42"><img src="img/goblin.webp" width="620" height="527" alt=""><span>Loot Goblin</span></a>
-    <a class="cast" href="https://luckyphildev.github.io/Cooldown/" style="--i:3;--x:1;--b:10;--w:17;--mx:58;--mb:27;--mw:41"><img src="img/cooldown-1.webp" width="620" height="438" alt=""><span>Cooldown</span></a>
-    <a class="cast" href="https://luckyphildev.github.io/daily-heist/" style="--i:4;--x:36;--b:4;--w:9.5;--mx:42;--mb:11;--mw:22"><img src="img/thief.webp" width="564" height="645" alt=""><span>Daily Heist</span></a>
-    <a class="cast" href="https://luckyphildev.github.io/GTFO/" style="--i:5;--x:48.5;--b:4;--w:8;--mx:7;--mb:2;--mw:18"><img src="img/tile-worried.webp" width="620" height="651" alt=""><span>GTFO</span></a>
-    <a class="cast" href="https://luckyphildev.github.io/PullPlanner/" style="--i:6;--x:59;--b:6;--w:15;--mx:61;--mb:1;--mw:32"><img src="img/rat-king.webp" width="620" height="655" alt=""><span>Pull Planner</span></a>
-    <a class="cast" href="https://luckyphildev.github.io/pocket-automation/" style="--i:7;--x:76;--b:5;--w:9.5;--mx:32;--mb:0;--mw:22"><img src="img/foreman-bot.webp" width="620" height="577" alt=""><span>Pocket Automation</span></a>
+    <a class="cast" href="https://luckyphildev.github.io/Cooldown/" style="--i:2;--x:5;--b:7;--w:27;--mx:2;--mb:9;--mw:56"><img src="img/cooldown-1.webp" width="620" height="438" alt=""><span>Cooldown</span></a>
   </div>
 </header>
 
@@ -240,7 +242,7 @@ footer a { padding: .5rem 0; }
         <img class="shot" src="img/shot-raid-leader.webp" width="640" height="1386" alt="Vorgath the demon looming over a raid of eight" loading="lazy">
       </article>
 
-      <article class="game wide" id="pull-planner">
+      <article class="game wide" id="pull-planner" hidden>
         <div class="words"><h3>Pull Planner <span class="wip">WIP</span></h3><p>Plan every fight in the dungeon, then watch your party try it. Collect 100 loot and beat the boss before time runs out.</p><a class="button play" href="https://luckyphildev.github.io/PullPlanner/" aria-label="Play Pull Planner">Play</a></div>
         <img class="hero-art bram" src="img/hero-bram.webp" width="421" height="621" alt="" loading="lazy">
         <img class="hero-art moss" src="img/hero-moss.webp" width="483" height="656" alt="" loading="lazy">
@@ -248,7 +250,7 @@ footer a { padding: .5rem 0; }
         <img class="shot" src="img/shot-pull-planner.webp" width="640" height="1421" alt="A dungeon map full of monsters, with the party's health below" loading="lazy">
       </article>
 
-      <article class="game wide" id="loot-goblin">
+      <article class="game wide" id="loot-goblin" hidden>
         <div class="words"><h3>Loot Goblin <span class="wip">WIP</span></h3><p>Pack your bag so the right items touch, then let it do the fighting. Seven foes stand between you and the dragon.</p><a class="button play" href="https://luckyphildev.github.io/loot-goblin/" aria-label="Play Loot Goblin">Play</a></div>
         <img class="hero-art hoard" src="img/hoard.webp" width="1000" height="285" alt="" loading="lazy">
         <img class="hero-art goblin" src="img/goblin.webp" width="620" height="527" alt="" loading="lazy">
@@ -261,24 +263,24 @@ footer a { padding: .5rem 0; }
         <img class="shot" src="img/shot-cooldown.webp" width="640" height="1138" alt="A perfect hit landing on a training dummy" loading="lazy">
       </article>
 
-      <article class="game full" id="night-shift">
+      <article class="game full" id="night-shift" hidden>
         <img class="scene" src="img/station.webp" width="2000" height="1000" alt="A lighthouse on a dark headland, its beam sweeping the sea" loading="lazy">
         <div class="words"><h3>Night Shift <span class="wip">WIP</span></h3><p>You run the radio at Carrow Head, and the lamp is short of oil. Boats call in the dark, and they remember what you tell them. A story played over three evenings.</p><a class="button play" href="https://luckyphildev.github.io/night-shift/" aria-label="Play Night Shift">Play</a></div>
       </article>
 
-      <article class="game trio" id="daily-heist">
+      <article class="game trio" id="daily-heist" hidden>
         <div class="words"><h3>Daily Heist <span class="wip">WIP</span></h3><p>A new building to rob every day. Plot a route past the guards, grab the gem and get out unseen.</p><a class="button play" href="https://luckyphildev.github.io/daily-heist/" aria-label="Play Daily Heist">Play</a></div>
         <img class="hero-art" src="img/thief.webp" width="564" height="645" alt="" loading="lazy">
         <img class="shot" src="img/shot-daily-heist.webp" width="640" height="1386" alt="A thief's route through a building patrolled by four guards" loading="lazy">
       </article>
 
-      <article class="game trio" id="gtfo">
+      <article class="game trio" id="gtfo" hidden>
         <div class="words"><h3>GTFO <span class="wip">WIP</span></h3><p>The floor is out to get you. Swipe to a safe tile, keep swiping, and last 60 seconds.</p><a class="button play" href="https://luckyphildev.github.io/GTFO/" aria-label="Play GTFO">Play</a></div>
         <img class="hero-art" src="img/tile-worried.webp" width="620" height="651" alt="" loading="lazy">
         <img class="shot" src="img/shot-gtfo.webp" width="614" height="1336" alt="A grid of tiles, most of them about to hurt" loading="lazy">
       </article>
 
-      <article class="game trio" id="pocket-automation">
+      <article class="game trio" id="pocket-automation" hidden>
         <div class="words"><h3>Pocket Automation <span class="wip">WIP</span></h3><p>Draw belts, drop in machines and fill every order before the clock runs out.</p><a class="button play" href="https://luckyphildev.github.io/pocket-automation/" aria-label="Play Pocket Automation">Play</a></div>
         <img class="hero-art" src="img/foreman-bot.webp" width="620" height="577" alt="" loading="lazy">
         <img class="shot" src="img/shot-pocket-automation.webp" width="640" height="1138" alt="Ore moving along belts through a small factory" loading="lazy">
@@ -345,7 +347,7 @@ luck.onclick = async () => {
   luck.disabled = true;
   const winner = Math.floor(Math.random() * cast.length);
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const steps = cast.length + winner;
+    const steps = cast.length * 3 + winner;
     for (let i = 0; i <= steps; i++) {
       cast.forEach((c, n) => c.classList.toggle('up', n === i % cast.length));
       await wait(70 + 160 * (i / steps) ** 3);
