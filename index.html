@@ -88,11 +88,11 @@ h3 { font-size: clamp(2rem, 3vw, 2.75rem); }
 .game:hover .shot { translate: 0 -14px; }
 .game:hover .hero-art { translate: 0 -10px; }
 
-#loot-goblin { --bg: #56307a; }
+#loot-goblin { --bg: #704424; }
 #loot-goblin .shot { --sw: 17.5rem; right: 6%; top: 2.25rem; }
 #loot-goblin .hoard { left: -3%; bottom: -1.5rem; width: 66%; }
 #loot-goblin .goblin { left: 15%; bottom: 3.2rem; width: 31%; }
-#cooldown { --bg: #1d6b72; }
+#cooldown { --bg: #5b1a8c; }
 #cooldown .shot { --sw: 13.5rem; right: 6%; top: 15.2rem; }
 #cooldown .hero-art { left: 4%; bottom: 1rem; width: 50%; }
 #night-shift { --bg: #0a141d; }
@@ -101,17 +101,17 @@ h3 { font-size: clamp(2rem, 3vw, 2.75rem); }
 #raid-leader { --bg: #f28a32; --fg: var(--ink); }
 #raid-leader .shot { --sw: 13.5rem; right: 6%; top: 15.2rem; }
 #raid-leader .hero-art { left: -7%; bottom: 0; width: 66%; }
-#raid-leader .play { background: var(--ink); color: var(--sun); }
-#raid-leader:hover .play { background: #402353; }
-#raid-leader .play:focus-visible::after { outline-color: var(--ink); }
-#pull-planner { --bg: #704424; }
+#raid-leader .play, #gtfo .play, #pocket-automation .play { background: var(--ink); color: var(--sun); }
+#raid-leader:hover .play, #gtfo:hover .play, #pocket-automation:hover .play { background: #402353; }
+#raid-leader .play:focus-visible::after, #gtfo .play:focus-visible::after, #pocket-automation .play:focus-visible::after { outline-color: var(--ink); }
+#pull-planner { --bg: #93301d; }
 #pull-planner .shot { --sw: 17.5rem; right: 6%; top: 2.25rem; }
 #pull-planner .king { left: 27%; bottom: 1rem; width: 32%; }
 #pull-planner .bram { left: 3%; bottom: 1rem; width: 13%; z-index: 3; }
 #pull-planner .moss { left: 14.5%; bottom: 1.1rem; width: 15%; }
-#daily-heist { --bg: #3b48ad; }
-#gtfo { --bg: #b92a68; }
-#pocket-automation { --bg: #1f6ba6; }
+#daily-heist { --bg: #7a1f3d; }
+#gtfo { --bg: #f5c400; --fg: var(--ink); }
+#pocket-automation { --bg: #a5dcc4; --fg: var(--ink); }
 .trio .shot { --sw: 13.5rem; right: 7%; top: 17.5rem; }
 .trio .hero-art { left: 6%; bottom: 1.1rem; width: 40%; }
 #zombie-shooter { --bg: #45464f; }
@@ -208,7 +208,7 @@ footer a { padding: .5rem 0; }
   </div>
   <div class="stage" id="stage">
     <a class="cast back inside" href="https://luckyphildev.github.io/night-shift/" style="--i:0;--x:79;--b:0;--w:21;--mx:66;--mb:24;--mw:40"><img src="img/lighthouse.webp" width="770" height="1080" alt=""><span>Night Shift</span></a>
-    <a class="cast back" href="https://luckyphildev.github.io/raid-leader/" style="--i:1;--x:29;--b:9;--w:36;--mx:12;--mb:28;--mw:76"><img src="img/vorgath-idle.webp" width="900" height="766" alt=""><span>Raid Leader</span></a>
+    <a class="cast back" href="https://luckyphildev.github.io/raid-leader/" style="--i:1;--x:29;--b:9;--w:36;--mx:12;--mb:28;--mw:76"><img src="img/vorgath-idle.webp" width="900" height="770" alt=""><span>Raid Leader</span></a>
     <div class="ground"></div>
     <a class="cast" href="https://luckyphildev.github.io/loot-goblin/" style="--i:2;--x:16;--b:6;--w:18;--mx:1;--mb:16;--mw:42"><img src="img/goblin.webp" width="620" height="527" alt=""><span>Loot Goblin</span></a>
     <a class="cast" href="https://luckyphildev.github.io/Cooldown/" style="--i:3;--x:1;--b:10;--w:17;--mx:58;--mb:27;--mw:41"><img src="img/cooldown-1.webp" width="620" height="438" alt=""><span>Cooldown</span></a>
@@ -246,7 +246,7 @@ footer a { padding: .5rem 0; }
 
       <article class="game mid" id="raid-leader">
         <div class="words"><h3>Raid Leader</h3><p>Eight raiders, one demon, 90 seconds. Lose, find out why, change one thing and go again.</p><a class="button play" href="https://luckyphildev.github.io/raid-leader/" aria-label="Play Raid Leader">Play</a></div>
-        <img class="hero-art" src="img/vorgath-idle.webp" width="900" height="766" alt="" loading="lazy">
+        <img class="hero-art" src="img/vorgath-idle.webp" width="900" height="770" alt="" loading="lazy">
         <img class="shot" src="img/shot-raid-leader.webp" width="640" height="1386" alt="Vorgath the demon looming over a raid of eight" loading="lazy">
       </article>
 
